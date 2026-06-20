@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Platform>x64</Platform>
+    <PlatformTarget>x64</PlatformTarget>
+    <UserSecretsId>dotnet-KinectStream.Capture-ac63b6be-329d-47ba-8e97-9626ee865a83</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Confluent.Kafka" Version="2.6.1" />
+    <PackageReference Include="Microsoft.Azure.Kinect.Sensor" Version="1.4.2" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KinectStream.Shared\KinectStream.Shared.csproj" />
+  </ItemGroup>
+
+  <!-- Azure Kinect SDK rejects AnyCPU; solution builds pass Platform=Any CPU unless overridden here. -->
+  <Target Name="ForceX64PlatformForAzureKinect" BeforeTargets="EnsureAzureKinectPlatform">
+    <PropertyGroup>
+      <Platform>x64</Platform>
+      <PlatformTarget>x64</PlatformTarget>
+    </PropertyGroup>
+  </Target>
+
+</Project>

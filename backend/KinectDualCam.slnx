@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="KinectStream.Api/KinectStream.Api.csproj" />
+  <Project Path="KinectStream.Capture/KinectStream.Capture.csproj" />
+  <Project Path="KinectStream.Shared/KinectStream.Shared.csproj" />
+</Solution>

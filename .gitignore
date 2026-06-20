@@ -1,0 +1,18 @@
+# Dependencies
+frontend/node_modules/
+frontend/.next/
+
+# Build
+backend/**/bin/
+backend/**/obj/
+
+# Env
+frontend/.env.local
+
+# IDE
+.vs/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store

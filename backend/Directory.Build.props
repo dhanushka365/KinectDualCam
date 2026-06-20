@@ -1,0 +1,7 @@
+<Project>
+  <!-- Azure Kinect SDK requires x64; applies only to the capture worker. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'KinectStream.Capture'">
+    <Platform Condition="'$(Platform)' == '' Or '$(Platform)' == 'AnyCPU' Or '$(Platform)' == 'Any CPU'">x64</Platform>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+</Project>
